@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOHITH G K - Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-spinner">
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+            </div>
+            <div class="loading-text">Loading Experience...</div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="custom-cursor">
+        <div class="cursor-dot"></div>
+        <div class="cursor-ring"></div>
+    </div>
+
+    <!-- Cursor Trail -->
+    <div class="cursor-trail"></div>
+
+    <!-- Page 1: Enhanced Landing Page -->
+    <div id="page1" class="page active">
+        <!-- Animated Background Elements -->
+        <div class="background-animation">
+            <div class="floating-shapes">
+                <div class="shape triangle"></div>
+                <div class="shape circle"></div>
+                <div class="shape square"></div>
+                <div class="shape hexagon"></div>
+            </div>
+            <div class="particle-system">
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+                <div class="particle"></div>
+            </div>
+            <div class="code-rain">
+                <div class="code-snippet">&lt;div&gt;</div>
+                <div class="code-snippet">function()</div>
+                <div class="code-snippet">const</div>
+                <div class="code-snippet">=&gt;</div>
+                <div class="code-snippet">return</div>
+                <div class="code-snippet">⚛️</div>
+                <div class="code-snippet">💻</div>
+                <div class="code-snippet">🚀</div>
+            </div>
+            <div class="network-lines"></div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="nav-container">
+            <div class="nav-logo magnetic">
+                <h3>MG</h3>
+                <div class="logo-glow"></div>
+            </div>
+            <div class="nav-links">
+                <a href="#" onclick="navigateToPage2()" class="nav-link magnetic">
+                    <span class="nav-text">About</span>
+                    <div class="nav-line"></div>
+                </a>
+                <a href="#" onclick="scrollToSection('contact')" class="nav-link magnetic">
+                    <span class="nav-text">Contact</span>
+                    <div class="nav-line"></div>
+                </a>
+            </div>
+            <div class="social-icons">
+                <a href="https://linkedin.com/in/mohith-gk" target="_blank" class="social-icon linkedin magnetic">
+                    <span class="icon-text">in</span>
+                    <div class="icon-particles"></div>
+                </a>
+                <a href="https://github.com/mohith-gk" target="_blank" class="social-icon github magnetic">
+                    <span class="icon-text">gh</span>
+                    <div class="icon-particles"></div>
+                </a>
+                <a href="https://instagram.com/mohith.gk" target="_blank" class="social-icon instagram magnetic">
+                    <span class="icon-text">ig</span>
+                    <div class="icon-particles"></div>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-content">
+                <div class="hero-intro">
+                    <p class="hero-greeting glitch-text">Hello, I'm</p>
+                </div>
+                
+                <div class="hero-name">
+                    <h1 class="name-text">
+                        <span class="letter" data-letter="M">M</span>
+                        <span class="letter" data-letter="O">O</span>
+                        <span class="letter" data-letter="H">H</span>
+                        <span class="letter" data-letter="I">I</span>
+                        <span class="letter" data-letter="T">T</span>
+                        <span class="letter" data-letter="H">H</span>
+                        <span class="letter space"> </span>
+                        <span class="letter" data-letter="G">G</span>
+                        <span class="letter space"> </span>
+                        <span class="letter" data-letter="K">K</span>
+                    </h1>
+                    <div class="name-glow"></div>
+                </div>
+                
+                <div class="hero-title">
+                    <h2 class="title-text morphing-text" data-texts='["Full Stack Developer", "Creative Developer", "Software Engineer", "Digital Innovator", "Tech Enthusiast", "Problem Solver"]'>
+                        Full Stack Developer
+                    </h2>
+                </div>
+                
+                <div class="hero-description">
+                    <p class="description-text typewriter-text">
+                        <span class="typewriter-cursor">|</span>
+                    </p>
+                </div>
+                
+                <div class="hero-cta">
+                    <button class="btn btn--primary cta-button magnetic" onclick="navigateToPage2()">
+                        <span class="btn-text">Explore My Work</span>
+                        <span class="btn-arrow">→</span>
+                        <div class="btn-ripple"></div>
+                        <div class="btn-shine"></div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive Elements -->
+            <div class="interactive-zones">
+                <div class="zone zone-1" data-effect="burst"></div>
+                <div class="zone zone-2" data-effect="ripple"></div>
+                <div class="zone zone-3" data-effect="spark"></div>
+            </div>
+        </div>
+
+        <!-- Easter Egg Terminal -->
+        <div class="easter-egg terminal-container" id="terminal">
+            <div class="terminal-header">
+                <div class="terminal-buttons">
+                    <div class="btn-close"></div>
+                    <div class="btn-minimize"></div>
+                    <div class="btn-maximize"></div>
+                </div>
+                <div class="terminal-title">mohith@portfolio:~$</div>
+            </div>
+            <div class="terminal-body">
+                <div class="terminal-line">
+                    <span class="terminal-prompt">visitor@portfolio:~$ </span>
+                    <span class="terminal-command">whoami</span>
+                </div>
+                <div class="terminal-output">Creative Developer & Problem Solver</div>
+                <div class="terminal-line">
+                    <span class="terminal-prompt">visitor@portfolio:~$ </span>
+                    <span class="terminal-cursor">_</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page 2: Skills and Experience (Enhanced Transitions) -->
+    <div id="page2" class="page">
+        <!-- Navigation -->
+        <nav class="nav-container">
+            <div class="nav-logo magnetic">
+                <h3>MG</h3>
+            </div>
+            <div class="nav-links">
+                <a href="#" onclick="navigateToPage1()" class="nav-link magnetic">
+                    <span class="nav-text">Home</span>
+                    <div class="nav-line"></div>
+                </a>
+                <a href="#" onclick="scrollToSection('contact')" class="nav-link magnetic">
+                    <span class="nav-text">Contact</span>
+                    <div class="nav-line"></div>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section skills-section">
+            <div class="container">
+                <h2 class="section-title reveal-text">Skills & Expertise</h2>
+                <div class="skills-grid">
+                    <div class="skill-category magnetic">
+                        <h3>Frontend</h3>
+                        <div class="skill-list">
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">TypeScript</span>
+                            <span class="skill-tag">HTML5</span>
+                            <span class="skill-tag">CSS3</span>
+                            <span class="skill-tag">Tailwind CSS</span>
+                        </div>
+                    </div>
+                    <div class="skill-category magnetic">
+                        <h3>Backend</h3>
+                        <div class="skill-list">
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">Express.js</span>
+                            <span class="skill-tag">Django</span>
+                            <span class="skill-tag">REST APIs</span>
+                        </div>
+                    </div>
+                    <div class="skill-category magnetic">
+                        <h3>Database</h3>
+                        <div class="skill-list">
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">MongoDB</span>
+                            <span class="skill-tag">PostgreSQL</span>
+                            <span class="skill-tag">Redis</span>
+                        </div>
+                    </div>
+                    <div class="skill-category magnetic">
+                        <h3>Tools</h3>
+                        <div class="skill-list">
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">Docker</span>
+                            <span class="skill-tag">AWS</span>
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">VS Code</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Timeline -->
+        <section id="education" class="section education-section">
+            <div class="container">
+                <h2 class="section-title reveal-text">Education</h2>
+                <div class="timeline">
+                    <div class="timeline-item slide-in-left">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content magnetic">
+                            <h3>Master of Computer Science</h3>
+                            <h4>University of Technology</h4>
+                            <span class="timeline-date">2022-2024</span>
+                            <p>Specialized in Software Engineering and Data Science</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item slide-in-right">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content magnetic">
+                            <h3>Bachelor of Computer Science</h3>
+                            <h4>State University</h4>
+                            <span class="timeline-date">2018-2022</span>
+                            <p>Major in Computer Science with Minor in Mathematics</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Work Experience -->
+        <section id="experience" class="section experience-section">
+            <div class="container">
+                <h2 class="section-title reveal-text">Work Experience</h2>
+                <div class="experience-grid">
+                    <div class="experience-card magnetic">
+                        <div class="experience-header">
+                            <h3>Senior Software Developer</h3>
+                            <span class="experience-duration">2024 - Present</span>
+                        </div>
+                        <h4>Tech Solutions Inc.</h4>
+                        <p>Led development of scalable web applications using React and Node.js. Improved application performance by 40% through optimization techniques.</p>
+                    </div>
+                    <div class="experience-card magnetic">
+                        <div class="experience-header">
+                            <h3>Software Developer</h3>
+                            <span class="experience-duration">2022 - 2024</span>
+                        </div>
+                        <h4>Digital Innovations Ltd.</h4>
+                        <p>Developed and maintained multiple client projects using modern web technologies. Collaborated with cross-functional teams in an Agile environment.</p>
+                    </div>
+                    <div class="experience-card magnetic">
+                        <div class="experience-header">
+                            <h3>Frontend Developer Intern</h3>
+                            <span class="experience-duration">2021 - 2022</span>
+                        </div>
+                        <h4>StartupXYZ</h4>
+                        <p>Built responsive user interfaces and integrated APIs. Gained experience in React, Redux, and modern development practices.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section projects-section">
+            <div class="container">
+                <h2 class="section-title reveal-text">Featured Projects</h2>
+                <div class="projects-grid">
+                    <div class="project-card magnetic">
+                        <div class="project-header">
+                            <h3>E-Commerce Platform</h3>
+                            <a href="https://github.com/mohith-gk/ecommerce-platform" target="_blank" class="project-link">
+                                <span>GitHub →</span>
+                            </a>
+                        </div>
+                        <p>A full-stack e-commerce solution with React frontend and Node.js backend</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Node.js</span>
+                            <span class="tech-tag">MongoDB</span>
+                            <span class="tech-tag">Stripe</span>
+                        </div>
+                        <div class="project-glow"></div>
+                    </div>
+                    <div class="project-card magnetic">
+                        <div class="project-header">
+                            <h3>Task Management App</h3>
+                            <a href="https://github.com/mohith-gk/task-manager" target="_blank" class="project-link">
+                                <span>GitHub →</span>
+                            </a>
+                        </div>
+                        <p>A collaborative task management application with real-time updates</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Socket.io</span>
+                            <span class="tech-tag">Express</span>
+                            <span class="tech-tag">PostgreSQL</span>
+                        </div>
+                        <div class="project-glow"></div>
+                    </div>
+                    <div class="project-card magnetic">
+                        <div class="project-header">
+                            <h3>Data Visualization Dashboard</h3>
+                            <a href="https://github.com/mohith-gk/data-viz-dashboard" target="_blank" class="project-link">
+                                <span>GitHub →</span>
+                            </a>
+                        </div>
+                        <p>Interactive dashboard for visualizing complex datasets</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">D3.js</span>
+                            <span class="tech-tag">Python</span>
+                            <span class="tech-tag">Flask</span>
+                        </div>
+                        <div class="project-glow"></div>
+                    </div>
+                    <div class="project-card magnetic">
+                        <div class="project-header">
+                            <h3>Mobile Weather App</h3>
+                            <a href="https://github.com/mohith-gk/weather-app" target="_blank" class="project-link">
+                                <span>GitHub →</span>
+                            </a>
+                        </div>
+                        <p>Cross-platform mobile app for weather forecasting</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">React Native</span>
+                            <span class="tech-tag">API Integration</span>
+                            <span class="tech-tag">AsyncStorage</span>
+                        </div>
+                        <div class="project-glow"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Publications Section -->
+        <section id="publications" class="section publications-section">
+            <div class="container">
+                <h2 class="section-title reveal-text">Publications</h2>
+                <div class="publications-list">
+                    <div class="publication-item magnetic">
+                        <h3>Machine Learning Approaches for Web Development Optimization</h3>
+                        <div class="publication-details">
+                            <span class="journal">International Journal of Software Engineering</span>
+                            <span class="year">2024</span>
+                        </div>
+                        <p class="authors">MOHITH G K, Dr. Sarah Johnson</p>
+                    </div>
+                    <div class="publication-item magnetic">
+                        <h3>Scalable Architecture Patterns in Modern Web Applications</h3>
+                        <div class="publication-details">
+                            <span class="journal">IEEE Computer Society</span>
+                            <span class="year">2023</span>
+                        </div>
+                        <p class="authors">MOHITH G K, Prof. Michael Chen, Dr. Lisa Wang</p>
+                    </div>
+                    <div class="publication-item magnetic">
+                        <h3>Performance Analysis of React-based Single Page Applications</h3>
+                        <div class="publication-details">
+                            <span class="journal">ACM Digital Library</span>
+                            <span class="year">2023</span>
+                        </div>
+                        <p class="authors">MOHITH G K, Dr. Robert Smith</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section contact-section">
+            <div class="container">
+                <h2 class="section-title reveal-text">Let's Connect</h2>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>Get in touch</h3>
+                        <p>I'm always open to discussing new opportunities, interesting projects, and collaborations.</p>
+                    </div>
+                    <form class="contact-form magnetic" id="contactForm">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Name</label>
+                            <input type="text" id="name" name="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" id="email" name="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea id="message" name="message" class="form-control" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn--primary contact-submit magnetic">
+                            <span class="btn-text">Send Message</span>
+                            <div class="btn-ripple"></div>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top magnetic hidden">
+        <span>↑</span>
+        <div class="btn-glow"></div>
+    </button>
+
+    <script src="app.js"></script>
+</body>
+</html>
