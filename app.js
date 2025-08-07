@@ -1,4 +1,4 @@
-// Enhanced Creative Portfolio JavaScript - Fixed Version
+// Enhanced Creative Portfolio JavaScript - FULLY FIXED VERSION
 document.addEventListener('DOMContentLoaded', function() {
     // Initialize application
     initializeApp();
@@ -11,7 +11,10 @@ const appState = {
     mouseX: 0,
     mouseY: 0,
     cursorTrail: [],
-    isLoaded: false
+    isLoaded: false,
+    skillsAnimated: false,
+    timelineAnimated: false,
+    projectsAnimated: false
 };
 
 function initializeApp() {
@@ -48,7 +51,7 @@ function hideLoadingScreen() {
         loadingScreen.classList.add('hidden');
         appState.isLoaded = true;
         setTimeout(() => {
-            if (loadingScreen.parentNode) {
+            if (loadingScreen && loadingScreen.parentNode) {
                 loadingScreen.parentNode.removeChild(loadingScreen);
             }
         }, 800);
@@ -63,7 +66,7 @@ function setupCustomCursor() {
     const cursorDot = document.querySelector('.cursor-dot');
     const cursorRing = document.querySelector('.cursor-ring');
     
-    if (!cursor) return;
+    if (!cursor || !cursorDot || !cursorRing) return;
     
     let mouseX = 0, mouseY = 0;
     let ringX = 0, ringY = 0;
@@ -147,7 +150,7 @@ function setupCursorTrail() {
     }
 }
 
-// Enhanced Hero Animations
+// Enhanced Hero Animations (No Black Glitch Effects)
 function startHeroAnimations() {
     setTimeout(() => animateNameLetters(), 500);
     setTimeout(() => startTypewriterEffect(), 2000);
@@ -179,72 +182,23 @@ function startTypewriterEffect() {
     
     if (!textElement) return;
     
-    const words = ["Lorem", "ipsum", "dolor", "sit", "amet,", "consectetur", "adipiscing", "elit,", "sed", "do", "eiusmod", "tempor", "incididunt", "ut", "labore", "et", "dolore", "magna", "aliqua.", "Ut", "enim", "ad", "minim", "veniam,", "quis", "nostrud", "exercitation", "ullamco", "laboris."];
-    let wordIndex = 0;
+    const fullText = "Passionate developer crafting exceptional digital experiences through innovative code and creative solutions. Specializing in modern web technologies and scalable applications.";
     let charIndex = 0;
     let currentText = '';
     
-    function typeWord() {
-        if (wordIndex < words.length) {
-            const currentWord = words[wordIndex];
+    function typeCharacter() {
+        if (charIndex < fullText.length) {
+            currentText += fullText.charAt(charIndex);
+            textElement.innerHTML = currentText + (cursor ? cursor.outerHTML : '');
+            charIndex++;
             
-            if (charIndex < currentWord.length) {
-                currentText += currentWord.charAt(charIndex);
-                textElement.innerHTML = currentText + (cursor ? cursor.outerHTML : '');
-                charIndex++;
-                setTimeout(typeWord, 50);
-            } else {
-                currentText += ' ';
-                textElement.innerHTML = currentText + (cursor ? cursor.outerHTML : '');
-                wordIndex++;
-                charIndex = 0;
-                
-                // Highlight the completed word
-                highlightLastWord();
-                
-                setTimeout(typeWord, 200);
-            }
+            // Variable typing speed for more natural effect
+            const delay = fullText.charAt(charIndex) === ' ' ? 100 : 30;
+            setTimeout(typeCharacter, delay);
         }
     }
     
-    function highlightLastWord() {
-        const words = currentText.trim().split(' ');
-        if (words.length > 0) {
-            const lastWord = words[words.length - 1];
-            const highlightedText = currentText.replace(lastWord, `<span class="highlight-word">${lastWord}</span>`);
-            textElement.innerHTML = highlightedText + ' ' + (cursor ? cursor.outerHTML : '');
-            
-            // Remove highlight after a moment
-            setTimeout(() => {
-                textElement.innerHTML = currentText + (cursor ? cursor.outerHTML : '');
-            }, 800);
-        }
-    }
-    
-    // Add highlight styles
-    if (!document.querySelector('#highlight-styles')) {
-        const highlightStyles = `
-            .highlight-word {
-                background: linear-gradient(90deg, var(--color-primary), var(--color-teal-300));
-                -webkit-background-clip: text;
-                -webkit-text-fill-color: transparent;
-                background-clip: text;
-                animation: wordGlow 0.8s ease-out;
-            }
-            
-            @keyframes wordGlow {
-                0% { text-shadow: 0 0 5px var(--color-primary); }
-                100% { text-shadow: none; }
-            }
-        `;
-        
-        const styleSheet = document.createElement('style');
-        styleSheet.id = 'highlight-styles';
-        styleSheet.textContent = highlightStyles;
-        document.head.appendChild(styleSheet);
-    }
-    
-    typeWord();
+    typeCharacter();
 }
 
 function startMorphingText() {
@@ -286,6 +240,145 @@ function animateFloatingElements() {
     
     codeSnippets.forEach((snippet, index) => {
         snippet.style.animationDelay = (index * 1.5) + 's';
+    });
+}
+
+// FIXED Page Navigation System
+function setupPageNavigation() {
+    // Navigation functions - made global for onclick handlers
+    window.navigateToPage1 = function() {
+        console.log('Navigating to page 1');
+        if (appState.isTransitioning || appState.currentPage === 1) return;
+        
+        appState.isTransitioning = true;
+        
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+        
+        if (page1 && page2) {
+            // Hide page 2
+            page2.style.transition = 'all 0.8s ease-out';
+            page2.style.opacity = '0';
+            page2.style.transform = 'translateX(-100%)';
+            
+            setTimeout(() => {
+                page2.classList.remove('active');
+                page2.style.position = 'absolute';
+                page2.style.pointerEvents = 'none';
+                
+                // Show page 1
+                page1.classList.add('active');
+                page1.style.position = 'relative';
+                page1.style.pointerEvents = 'all';
+                page1.style.opacity = '1';
+                page1.style.transform = 'translateX(0)';
+                
+                appState.currentPage = 1;
+                appState.isTransitioning = false;
+                
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                // Restart hero animations
+                setTimeout(() => {
+                    startHeroAnimations();
+                }, 300);
+            }, 800);
+        }
+    };
+    
+    window.navigateToPage2 = function() {
+        console.log('Navigating to page 2');
+        if (appState.isTransitioning || appState.currentPage === 2) return;
+        
+        appState.isTransitioning = true;
+        
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+        
+        if (page1 && page2) {
+            // Hide page 1
+            page1.style.transition = 'all 0.8s ease-out';
+            page1.style.opacity = '0';
+            page1.style.transform = 'translateX(-100%)';
+            
+            setTimeout(() => {
+                page1.classList.remove('active');
+                page1.style.position = 'absolute';
+                page1.style.pointerEvents = 'none';
+                
+                // Show page 2
+                page2.classList.add('active');
+                page2.style.position = 'relative';
+                page2.style.pointerEvents = 'all';
+                page2.style.opacity = '1';
+                page2.style.transform = 'translateX(0)';
+                
+                appState.currentPage = 2;
+                appState.isTransitioning = false;
+                
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                // Trigger page 2 animations
+                setTimeout(() => {
+                    animateSkillsSection();
+                    animateTimelineSection();
+                    animateExperienceSection();
+                    animateProjectsSection();
+                    animatePublicationsSection();
+                }, 300);
+            }, 800);
+        }
+    };
+    
+    window.scrollToSection = function(sectionId) {
+        console.log('Scrolling to section:', sectionId);
+        const currentPage = document.querySelector('.page.active');
+        if (!currentPage || currentPage.id === 'page1') {
+            window.navigateToPage2();
+            setTimeout(() => {
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    section.scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            }, 1000);
+        } else {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+    };
+    
+    // Add click event listeners to navigation elements
+    document.addEventListener('click', function(e) {
+        // Handle CTA button clicks
+        if (e.target.closest('.cta-button')) {
+            e.preventDefault();
+            window.navigateToPage2();
+        }
+        
+        // Handle nav link clicks
+        const navLink = e.target.closest('.nav-link');
+        if (navLink) {
+            e.preventDefault();
+            const href = navLink.getAttribute('onclick');
+            if (href && href.includes('navigateToPage2')) {
+                window.navigateToPage2();
+            } else if (href && href.includes('navigateToPage1')) {
+                window.navigateToPage1();
+            } else if (href && href.includes('scrollToSection')) {
+                const match = href.match(/scrollToSection\('([^']+)'\)/);
+                if (match) {
+                    window.scrollToSection(match[1]);
+                }
+            }
+        }
     });
 }
 
@@ -377,7 +470,7 @@ function createBurstEffect(x, y) {
         }, 1000);
     }
     
-    // Add burst animation styles
+    // Add burst animation styles if not exists
     if (!document.querySelector('#burst-styles')) {
         const burstStyles = `
             @keyframes burstParticle {
@@ -421,7 +514,7 @@ function createRippleEffect(x, y) {
         }
     }, 1000);
     
-    // Add ripple animation styles
+    // Add ripple animation styles if not exists
     if (!document.querySelector('#ripple-styles')) {
         const rippleStyles = `
             @keyframes rippleExpand {
@@ -471,7 +564,7 @@ function createSparkEffect(x, y) {
         }, 800);
     }
     
-    // Add spark animation styles
+    // Add spark animation styles if not exists
     if (!document.querySelector('#spark-styles')) {
         const sparkStyles = `
             @keyframes sparkFade {
@@ -499,7 +592,7 @@ function setupTerminalEasterEgg() {
     let showCount = 0;
     
     document.addEventListener('keydown', (e) => {
-        // Konami code: ↑↑↓↓←→←→BA
+        // Ctrl+Enter to show terminal
         if (e.key === 'Enter' && e.ctrlKey) {
             showCount++;
             if (showCount >= 3) {
@@ -570,126 +663,10 @@ function typeTerminalCommands() {
     setTimeout(typeNextCommand, 1000);
 }
 
-// Enhanced Page Navigation - FIXED VERSION
-function setupPageNavigation() {
-    window.navigateToPage1 = function() {
-        if (appState.isTransitioning || appState.currentPage === 1) return;
-        
-        appState.isTransitioning = true;
-        
-        const page1 = document.getElementById('page1');
-        const page2 = document.getElementById('page2');
-        
-        if (page1 && page2) {
-            // Ensure page2 is completely hidden before showing page1
-            page2.style.opacity = '0';
-            page2.style.transform = 'translateX(-100%)';
-            page2.style.pointerEvents = 'none';
-            
-            setTimeout(() => {
-                page2.classList.remove('active');
-                page1.classList.add('active');
-                
-                // Reset page2 styles after it's hidden
-                setTimeout(() => {
-                    page2.style.opacity = '';
-                    page2.style.transform = '';
-                    page2.style.pointerEvents = '';
-                    
-                    appState.currentPage = 1;
-                    appState.isTransitioning = false;
-                    
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                    
-                    // Restart hero animations
-                    setTimeout(() => {
-                        startHeroAnimations();
-                    }, 200);
-                }, 100);
-            }, 400);
-        }
-    };
-    
-    window.navigateToPage2 = function() {
-        if (appState.isTransitioning || appState.currentPage === 2) return;
-        
-        appState.isTransitioning = true;
-        
-        const page1 = document.getElementById('page1');
-        const page2 = document.getElementById('page2');
-        
-        if (page1 && page2) {
-            // Ensure page1 is completely hidden before showing page2
-            page1.style.opacity = '0';
-            page1.style.transform = 'translateX(-100%)';
-            page1.style.pointerEvents = 'none';
-            
-            setTimeout(() => {
-                page1.classList.remove('active');
-                page2.classList.add('active');
-                
-                // Reset page1 styles after it's hidden
-                setTimeout(() => {
-                    page1.style.opacity = '';
-                    page1.style.transform = '';
-                    page1.style.pointerEvents = '';
-                    
-                    appState.currentPage = 2;
-                    appState.isTransitioning = false;
-                    
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                    
-                    // Trigger page 2 animations
-                    setTimeout(() => {
-                        animateSkillsSection();
-                        animateTimelineSection();
-                        animateExperienceSection();
-                        animateProjectsSection();
-                        animatePublicationsSection();
-                    }, 200);
-                }, 100);
-            }, 400);
-        }
-    };
-    
-    window.scrollToSection = function(sectionId) {
-        const currentPage = document.querySelector('.page.active');
-        if (currentPage && currentPage.id === 'page1') {
-            window.navigateToPage2();
-            setTimeout(() => {
-                const section = document.getElementById(sectionId);
-                if (section) {
-                    section.scrollIntoView({ 
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            }, 800);
-        } else {
-            const section = document.getElementById(sectionId);
-            if (section) {
-                section.scrollIntoView({ 
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        }
-    };
-    
-    // Setup button click handlers
-    const ctaButton = document.querySelector('.cta-button');
-    if (ctaButton) {
-        ctaButton.addEventListener('click', function(e) {
-            e.preventDefault();
-            window.navigateToPage2();
-        });
-    }
-}
-
 // Enhanced Scroll Animations
 function setupScrollAnimations() {
     const observerOptions = {
-        threshold: 0.2,
+        threshold: 0.1,
         rootMargin: '0px 0px -50px 0px'
     };
     
@@ -704,6 +681,10 @@ function setupScrollAnimations() {
                     element.classList.add('revealed');
                 } else if (element.classList.contains('slide-in-right')) {
                     element.classList.add('revealed');
+                } else if (element.classList.contains('skill-animate')) {
+                    element.classList.add('revealed');
+                    // Trigger skill bar animations
+                    animateSkillBars(element);
                 } else {
                     element.style.opacity = '1';
                     element.style.transform = 'translateY(0)';
@@ -714,7 +695,7 @@ function setupScrollAnimations() {
     
     // Observe elements for scroll animations
     const animatedElements = document.querySelectorAll(
-        '.skill-category, .timeline-item, .experience-card, .project-card, .publication-item, .contact-form, .reveal-text, .slide-in-left, .slide-in-right'
+        '.skill-category, .timeline-item, .experience-card, .project-card, .publication-item, .contact-form, .reveal-text, .slide-in-left, .slide-in-right, .skill-animate'
     );
     
     animatedElements.forEach(el => {
@@ -722,23 +703,39 @@ function setupScrollAnimations() {
     });
 }
 
-// Animation functions for page 2
+// Enhanced Page 2 Animations
 function animateSkillsSection() {
+    if (appState.skillsAnimated) return;
+    appState.skillsAnimated = true;
+    
     const skillCategories = document.querySelectorAll('.skill-category');
     skillCategories.forEach((category, index) => {
         setTimeout(() => {
-            category.style.opacity = '1';
-            category.style.transform = 'translateY(0)';
-        }, index * 150);
+            category.classList.add('revealed');
+            animateSkillBars(category);
+        }, index * 200);
+    });
+}
+
+function animateSkillBars(category) {
+    const skillBars = category.querySelectorAll('.skill-progress');
+    skillBars.forEach((bar, index) => {
+        const progress = bar.getAttribute('data-progress');
+        setTimeout(() => {
+            bar.style.width = progress + '%';
+        }, index * 300);
     });
 }
 
 function animateTimelineSection() {
+    if (appState.timelineAnimated) return;
+    appState.timelineAnimated = true;
+    
     const timelineItems = document.querySelectorAll('.timeline-item');
     timelineItems.forEach((item, index) => {
         setTimeout(() => {
             item.classList.add('revealed');
-        }, index * 300);
+        }, index * 400);
     });
 }
 
@@ -753,6 +750,9 @@ function animateExperienceSection() {
 }
 
 function animateProjectsSection() {
+    if (appState.projectsAnimated) return;
+    appState.projectsAnimated = true;
+    
     const projectCards = document.querySelectorAll('.project-card');
     projectCards.forEach((card, index) => {
         setTimeout(() => {
@@ -799,6 +799,26 @@ function setupContactForm() {
     const contactForm = document.getElementById('contactForm');
     
     if (contactForm) {
+        // Setup floating labels
+        const formControls = contactForm.querySelectorAll('.form-control');
+        formControls.forEach(control => {
+            control.addEventListener('input', function() {
+                if (this.value.trim() !== '') {
+                    this.setAttribute('data-filled', 'true');
+                } else {
+                    this.removeAttribute('data-filled');
+                }
+            });
+            
+            control.addEventListener('focus', function() {
+                this.setAttribute('data-focused', 'true');
+            });
+            
+            control.addEventListener('blur', function() {
+                this.removeAttribute('data-focused');
+            });
+        });
+        
         contactForm.addEventListener('submit', function(e) {
             e.preventDefault();
             
@@ -825,21 +845,32 @@ function setupContactForm() {
             
             // Create send animation
             const ripple = submitButton.querySelector('.btn-ripple');
-            ripple.style.width = '300px';
-            ripple.style.height = '300px';
+            if (ripple) {
+                ripple.style.width = '300px';
+                ripple.style.height = '300px';
+            }
             
             setTimeout(() => {
                 const subject = encodeURIComponent('Portfolio Contact Form');
                 const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
-                const mailtoLink = `mailto:mohith.gk@example.com?subject=${subject}&body=${body}`;
+                const mailtoLink = `mailto:mohith.gk@email.com?subject=${subject}&body=${body}`;
                 
                 window.open(mailtoLink);
                 
                 contactForm.reset();
+                
+                // Reset form controls
+                formControls.forEach(control => {
+                    control.removeAttribute('data-filled');
+                    control.removeAttribute('data-focused');
+                });
+                
                 submitButton.querySelector('.btn-text').textContent = originalText;
                 submitButton.disabled = false;
-                ripple.style.width = '0';
-                ripple.style.height = '0';
+                if (ripple) {
+                    ripple.style.width = '0';
+                    ripple.style.height = '0';
+                }
                 
                 showNotification('Thank you! Your message has been prepared in your email client.', 'success');
             }, 1500);
@@ -849,12 +880,12 @@ function setupContactForm() {
 
 // Enhanced Hover Effects
 function setupEnhancedHoverEffects() {
-    // Skill tags enhanced animation
-    const skillTags = document.querySelectorAll('.skill-tag');
-    skillTags.forEach(tag => {
+    // Tech tags enhanced animation
+    const techTags = document.querySelectorAll('.tech-tag');
+    techTags.forEach(tag => {
         tag.addEventListener('mouseenter', function() {
             this.style.transform = 'scale(1.1) translateY(-2px)';
-            this.style.boxShadow = '0 5px 15px rgba(var(--color-primary), 0.3)';
+            this.style.boxShadow = '0 5px 15px rgba(33, 128, 141, 0.3)';
         });
         
         tag.addEventListener('mouseleave', function() {
@@ -886,7 +917,7 @@ function setupEnhancedHoverEffects() {
             const glow = this.querySelector('.project-glow');
             
             techTags.forEach(tag => {
-                tag.style.background = 'var(--color-bg-4)';
+                tag.style.background = 'var(--color-bg-5)';
                 tag.style.color = 'var(--color-text)';
                 tag.style.transform = 'scale(1)';
             });
@@ -914,6 +945,20 @@ function setupEnhancedHoverEffects() {
                     ripple.style.height = '0';
                 }, 600);
             }
+        });
+    });
+    
+    // Enhanced project link hover effects
+    const projectLinks = document.querySelectorAll('.project-link');
+    projectLinks.forEach(link => {
+        link.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateX(10px)';
+            this.style.textShadow = '0 0 10px var(--color-primary)';
+        });
+        
+        link.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateX(0)';
+            this.style.textShadow = 'none';
         });
     });
 }
@@ -956,12 +1001,12 @@ function showNotification(message, type = 'info') {
             
             .notification--success {
                 border-color: var(--color-success);
-                background: rgba(var(--color-success-rgb), 0.1);
+                background: rgba(33, 128, 141, 0.1);
             }
             
             .notification--error {
                 border-color: var(--color-error);
-                background: rgba(var(--color-error-rgb), 0.1);
+                background: rgba(192, 21, 47, 0.1);
             }
             
             .notification-content {
@@ -1035,7 +1080,6 @@ function debounce(func, wait) {
     };
 }
 
-// Throttle function for scroll events
 function throttle(func, limit) {
     let inThrottle;
     return function() {
@@ -1062,5 +1106,28 @@ window.addEventListener('resize', debounce(() => {
         const trail = document.querySelector('.cursor-trail');
         if (cursor) cursor.style.display = 'none';
         if (trail) trail.style.display = 'none';
+    } else {
+        // Re-enable effects on desktop
+        const cursor = document.querySelector('.custom-cursor');
+        const trail = document.querySelector('.cursor-trail');
+        if (cursor) cursor.style.display = 'block';
+        if (trail) trail.style.display = 'block';
     }
 }, 250));
+
+// Add CSS for form control states
+const formStyles = `
+    .floating-label .form-control[data-filled="true"] + .form-label,
+    .floating-label .form-control[data-focused="true"] + .form-label {
+        transform: translateY(-20px) scale(0.8);
+        color: var(--color-primary);
+    }
+    
+    .floating-label .form-control[data-focused="true"] ~ .input-line {
+        width: 100%;
+    }
+`;
+
+const formStyleSheet = document.createElement('style');
+formStyleSheet.textContent = formStyles;
+document.head.appendChild(formStyleSheet);
